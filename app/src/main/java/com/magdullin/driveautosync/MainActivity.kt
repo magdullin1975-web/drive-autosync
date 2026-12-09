@@ -173,7 +173,7 @@ class MainActivity : Activity() {
         sb.append("Последняя синхронизация: ")
             .append(if (last == 0L) "ещё не было" else fmt(last, "dd.MM.yyyy HH:mm"))
             .append('\n')
-        sb.append("Загружено файлов: ${Db.get(this).countDone()}\n")
+        sb.append("Загружено файлов: ${Db.get(this).countDone()} (сегодня: ${Db.get(this).countToday()})\n")
         sb.append("Куда: Google Диск / ${Prefs.rootName(this)} / ${Prefs.deviceName(this)}\n")
         val q = ShareQueue.count(this)
         if (q > 0) sb.append("В очереди «Поделиться»: $q\n")
