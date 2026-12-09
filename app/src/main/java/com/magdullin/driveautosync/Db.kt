@@ -78,6 +78,20 @@ class Db private constructor(c: Context) : SQLiteOpenHelper(c, "uploads.db", nul
             .use { cur -> return if (cur.moveToFirst()) cur.getLong(0) else 0L }
     }
 
+    /** Сколько файлов загружено с начала сегодняшнего дня. */
+    fun countToday(): Long {
+        val start = java.util.Calendar.getInstance().apply {
+            set(java.util.Calendar.HOUR_OF_DAY, 0)
+            set(java.util.Calendar.MINUTE, 0)
+            set(java.util.Calendar.SECOND, 0)
+            set(java.util.Calendar.MILLISECOND, 0)
+        }.timeInMillis
+        readableDatabase.rawQuery(
+            "SELECT COUNT(*) FROM files WHERE drive_id IS NOT NULL AND uploaded_at >= ?",
+            arrayOf(start.toString())
+        ).use { cur -> return if (cur.moveToFirst()) cur.getLong(0) else 0L }
+    }
+
     /** Последние загрузки: имя файла и время. */
     fun recent(limit: Int): List<Pair<String, Long>> {
         val out = ArrayList<Pair<String, Long>>()
